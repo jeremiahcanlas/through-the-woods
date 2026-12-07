@@ -1,3 +1,9 @@
+html {
+  /* Same as the color-scheme meta tag in app/layout.tsx; see the comment there.
+     Also gives the scrollbar, form controls and overscroll area dark defaults. */
+  color-scheme: dark;
+}
+
 html,
 body {
   scrollbar-color: black black;
