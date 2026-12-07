@@ -17,7 +17,6 @@ export const FooterLink = ({ href, children }: FooterLinkProps) => (
     _hover={{ color: "forest.400" }}
   >
     {children}
-    {/* Marks the link as leaving the site. */}
     <LuArrowUpRight aria-hidden />
   </Link>
 );

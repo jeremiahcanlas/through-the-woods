@@ -70,7 +70,6 @@ export const TrailFacts = ({ trail }: TrailFactsProps) => {
               textUnderlineOffset="3px"
             >
               {COPY.trail.viewOnAllTrails}
-              {/* Marks the link as leaving the site. */}
               <LuArrowUpRight aria-hidden />
             </Link>
           </Box>

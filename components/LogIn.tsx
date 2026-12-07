@@ -69,7 +69,6 @@ export const LogIn = () => {
     validate: getLoginErrors,
   });
 
-  // Signing in (or arriving already signed in) sends the visitor home.
   useEffect(() => {
     if (session) {
       router.replace("/");

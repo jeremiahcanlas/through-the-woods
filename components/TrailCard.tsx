@@ -133,8 +133,7 @@ export const TrailCard = ({
         paddingTop={sizeStyles.fadeHeight}
         // Darkens the bottom of the photo under the text, fading out above
         // it, so the text stays readable over bright snow, sky or water.
-        // Stays dark through the text, then fades out above it. Chakra reads
-        // the {colors.…} references as theme tokens.
+        // Chakra reads the {colors.…} references as theme tokens.
         bgImage={GRADIENT_UNDER_TEXT}
       >
         <Text fontSize="sm" color="whiteAlpha.900" truncate>
