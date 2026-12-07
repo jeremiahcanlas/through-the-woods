@@ -1,0 +1,47 @@
+/* The page's one entrance: the range rises from its baseline. */
+.ridge {
+  overflow: visible;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ridge {
+    animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.peak {
+  fill: var(--chakra-colors-forest-900);
+  stroke: var(--chakra-colors-forest-400);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  /* The SVG stretches to fit its box (preserveAspectRatio="none"), which
+     would stretch strokes too; this keeps them 1.5px. */
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.2s;
+}
+
+.peakLink[data-active] .peak {
+  fill: var(--chakra-colors-forest-700);
+  stroke: var(--chakra-colors-forest-300);
+}
+
+/* Browsers don't draw a reliable focus ring around SVG links, so the
+   focused peak's outline turns white and thicker instead. */
+.peakLink:focus {
+  outline: none;
+}
+
+.peakLink:focus-visible .peak {
+  stroke: var(--chakra-colors-white);
+  stroke-width: 3;
+}

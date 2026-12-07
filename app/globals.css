@@ -1,0 +1,43 @@
+html {
+  /* Same as the color-scheme meta tag in app/layout.tsx; see the comment there.
+     Also gives the scrollbar, form controls and overscroll area dark defaults. */
+  color-scheme: dark;
+}
+
+html,
+body {
+  scrollbar-color: black black;
+}
+
+body {
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+/* Chrome and Brave on macOS draw parts of the page background a few shades
+   darker (#09090b shows as about #030305) in tile-shaped bands behind photos
+   and the stats peaks. Safari doesn't. A backdrop-filter anywhere on the page
+   makes Chrome combine the page itself instead of handing those tiles to
+   macOS, which keeps them one color. This 1px corner pixel is that element.
+   The dev server's Next.js badge does the same, so the bug only shows in
+   production builds. */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,167 +1,211 @@
-import PageContainer from "./PageContainer";
-import { useRouter } from "next/router";
+"use client";
+
 import {
-  Stack,
-  Text,
   Button,
-  Box,
   Container,
   Heading,
-  useToast,
+  IconButton,
+  Stack,
+  Text,
 } from "@chakra-ui/react";
-import { Formik, Form } from "formik";
-import TextField from "./TextField";
-import * as Yup from "yup";
-// import { useDispatch } from "react-redux";
-// import { setAlert, removeAlert } from "../features/alert";
-import { signIn, getSession } from "next-auth/react";
-import _ from "lodash";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
+import { LuEye, LuEyeOff } from "react-icons/lu";
 
-const LogIn = () => {
-  // const dispatch = useDispatch();
+import { toaster } from "@/components/ui/Toaster";
+import { COPY } from "@/data/copy";
+import { hasErrors, type FieldErrors } from "@/lib/fieldErrors";
+import { isOwnerSignInConfigured } from "@/lib/ownerPassword";
+import { signInAsOwner, useSession } from "@/lib/session";
+import { TextField } from "./form/TextField";
+import { useFieldErrors } from "./form/useFieldErrors";
+import { PageContainer } from "./PageContainer";
+import { startDemo } from "./startDemo";
+
+const LOGIN_FIELD_NAMES = ["username", "password"] as const;
+type LoginFieldName = (typeof LOGIN_FIELD_NAMES)[number];
+
+/** Why signing in failed, if it did: the form as a whole, not one field. */
+type LoginFailure = "wrongCredentials" | "notConfigured";
+
+const FAILURE_MESSAGES: Record<LoginFailure, string> = {
+  wrongCredentials: COPY.login.errors.failed,
+  notConfigured: COPY.login.errors.notConfigured,
+};
+
+const readField = (formData: FormData, name: LoginFieldName): string => {
+  const value = formData.get(name);
+
+  return typeof value === "string" ? value.trim() : "";
+};
+
+const getLoginErrors = (formData: FormData): FieldErrors<LoginFieldName> => {
+  const errors: FieldErrors<LoginFieldName> = {};
+
+  if (!readField(formData, "username")) {
+    errors.username = COPY.login.errors.usernameMissing;
+  }
+  if (!readField(formData, "password")) {
+    errors.password = COPY.login.errors.passwordMissing;
+  }
+
+  return errors;
+};
+
+/**
+ * The owner's sign-in. Nothing links here: visitors start the guest demo
+ * from the home menu, and the owner comes to /login directly. A visitor who
+ * lands here anyway gets a way into the demo under the form.
+ */
+export const LogIn = () => {
   const router = useRouter();
-  const toast = useToast();
+  const session = useSession();
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [failure, setFailure] = useState<LoginFailure>();
+  // The password check takes a few hundred milliseconds (see ownerPassword.ts).
+  const [isChecking, startChecking] = useTransition();
+  const fieldErrors = useFieldErrors({
+    fieldNames: LOGIN_FIELD_NAMES,
+    validate: getLoginErrors,
+  });
 
-  // const clearAlert = () => {
-  //   setTimeout(() => {
-  //     dispatch(removeAlert());
-  //   }, 3000);
-  // };
+  useEffect(() => {
+    if (session) {
+      router.replace("/");
+    }
+  }, [session, router]);
 
-  const handleSubmit = async (values) => {
-    const { identifier, password } = values;
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const errors = getLoginErrors(formData);
 
-    try {
-      await signIn("credentials", {
-        redirect: false,
-        identifier,
-        password,
-      });
-
-      const session = await getSession();
-
-      // dispatch(
-      //   setAlert({
-      //     msg: `Welcome ${session.username}`,
-      //     alertType: "success",
-      //   })
-      // );
-
-      toast({
-        position: "top",
-        title: `Hello, ${_.get(session, "username")}!`,
-        // isClosable: session.username !== "guest" ? false : true,
-        render: () => (
-          <Box
-            borderRadius={"0.3em"}
-            backgroundColor={"#40916c"}
-            padding="2em"
-            mx="auto"
-          >
-            {_.get(session, "username") !== "guest" ? (
-              <>
-                <Text color={"black"} fontWeight={"700"}>
-                  Hello, {_.get(session, "username")}
-                </Text>
-                <Text color={"black"}>You successfully logged in.</Text>
-              </>
-            ) : (
-              <>
-                <Text color={"black"} fontWeight={"700"}>
-                  Welcome to Through the Woods, Guest!
-                </Text>
-                <Text color={"black"}>
-                  You have a special access to my website that allows you to
-                  create 1 entry ONLY for testing purposes. Please report any
-                  issues to https://github.com/jeremiahcanlas/through-the-woods.
-                  Enjoy!
-                </Text>
-              </>
-            )}
-          </Box>
-        ),
-        duration: _.get(session, "username") !== "guest" ? 3000 : 6000,
-      });
-
-      router.push("/");
-    } catch (error) {
-      // dispatch(
-      //   setAlert({
-      //     msg: "Incorrect username or password",
-      //     alertType: "error",
-      //   })
-      // );
-
-      toast({
-        position: "top",
-        render: () => (
-          <Box
-            borderRadius={"0.3em"}
-            backgroundColor={"red.300"}
-            padding="2em"
-            mx="auto"
-          >
-            <Text color={"black"} fontWeight={"700"}>
-              Incorrect username or password
-            </Text>
-            <Text color={"black"}>Or you probably dont exist</Text>
-          </Box>
-        ),
-        duration: 3000,
-      });
+    if (hasErrors(errors)) {
+      fieldErrors.reportErrors(form, errors);
+      return;
     }
 
-    // clearAlert();
+    if (!isOwnerSignInConfigured()) {
+      setFailure("notConfigured");
+      return;
+    }
+
+    startChecking(async () => {
+      const ownerSession = await signInAsOwner(
+        readField(formData, "username"),
+        readField(formData, "password")
+      );
+
+      if (!ownerSession) {
+        setFailure("wrongCredentials");
+        return;
+      }
+
+      toaster.create({
+        type: "success",
+        ...COPY.login.welcome(ownerSession.username),
+      });
+    });
   };
 
-  const validateLogin = Yup.object({
-    identifier: Yup.string().required("Username or Email is Required"),
-    password: Yup.string().required("Password is required"),
-  });
+  const handleChange = (event: FormEvent<HTMLFormElement>) => {
+    setFailure(undefined);
+    fieldErrors.handleChange(event);
+  };
 
   return (
     <PageContainer>
-      <Container>
-        <Formik
-          initialValues={{
-            identifier: "",
-            password: "",
-          }}
-          validationSchema={validateLogin}
-          onSubmit={handleSubmit}
-        >
-          {({ isSubmitting, handleSubmit, setFieldValue }) => (
-            <Form onSubmit={handleSubmit} method="POST">
-              <Stack my="2em" px={["0", "2em", "4em"]} spacing={8}>
-                <Heading as="h2">Login</Heading>
+      <Container maxWidth="md" paddingTop={{ base: "4", md: "12" }} paddingBottom="16">
+        <Stack gap="10">
+          <Stack gap="3">
+            <Heading
+              as="h1"
+              fontFamily="journal"
+              fontSize={{ base: "4xl", md: "5xl" }}
+              fontWeight="medium"
+              lineHeight="1.05"
+            >
+              {COPY.login.title}
+            </Heading>
+            <Text color="fg.muted">{COPY.login.intro}</Text>
+          </Stack>
 
-                <TextField placeholder="Email or Username" name="identifier" />
-                <TextField
-                  placeholder="Password"
-                  name="password"
-                  type="password"
-                />
-                <Button isLoading={isSubmitting} size="sm" type="submit">
-                  Login
-                </Button>
-                <Button
-                  isLoading={isSubmitting}
-                  size="sm"
-                  type="submit"
-                  onClick={() => {
-                    setFieldValue("identifier", "guest");
-                    setFieldValue("password", "ttwguest");
-                  }}
-                >
-                  Login as Guest
-                </Button>
-              </Stack>
-            </Form>
-          )}
-        </Formik>
+          <form
+            noValidate
+            onSubmit={handleSubmit}
+            onBlur={fieldErrors.handleBlur}
+            onChange={handleChange}
+          >
+            <Stack gap="6" colorPalette="forest">
+              <TextField
+                label={COPY.login.usernameLabel}
+                name="username"
+                autoComplete="username"
+                error={fieldErrors.errors.username}
+              />
+              <TextField
+                label={COPY.login.passwordLabel}
+                name="password"
+                type={isPasswordVisible ? "text" : "password"}
+                autoComplete="current-password"
+                error={fieldErrors.errors.password}
+                endElement={
+                  <IconButton
+                    aria-label={
+                      isPasswordVisible
+                        ? COPY.login.hidePassword
+                        : COPY.login.showPassword
+                    }
+                    aria-pressed={isPasswordVisible}
+                    variant="ghost"
+                    size="xs"
+                    // The end element's wrapper ignores clicks by default.
+                    pointerEvents="auto"
+                    onClick={() => setIsPasswordVisible((isVisible) => !isVisible)}
+                  >
+                    {isPasswordVisible ? <LuEyeOff /> : <LuEye />}
+                  </IconButton>
+                }
+              />
+              {/* role="alert" reads it out as soon as it appears. */}
+              {failure && (
+                <Text role="alert" color="fg.error" fontSize="sm">
+                  {FAILURE_MESSAGES[failure]}
+                </Text>
+              )}
+              <Button
+                type="submit"
+                colorPalette="forest"
+                alignSelf="start"
+                loading={isChecking}
+                loadingText={COPY.login.submitting}
+              >
+                {COPY.login.submit}
+              </Button>
+            </Stack>
+          </form>
+
+          <Text color="fg.muted" paddingTop="6" borderTopWidth="1px" borderColor="border.muted">
+            {COPY.login.demoPrompt}{" "}
+            <Button
+              variant="plain"
+              colorPalette="forest"
+              color="colorPalette.fg"
+              padding="0"
+              height="auto"
+              // Buttons set their own size; match the sentence around it.
+              fontSize="inherit"
+              verticalAlign="baseline"
+              textDecoration="underline"
+              textUnderlineOffset="3px"
+              onClick={startDemo}
+            >
+              {COPY.login.tryDemo}
+            </Button>
+          </Text>
+        </Stack>
       </Container>
     </PageContainer>
   );
 };
-
-export default LogIn;

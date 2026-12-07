@@ -1,152 +1,78 @@
-import { Button, Stack, Text, useToast, Box } from "@chakra-ui/react";
-import Link from "next/link";
-import { IoIosLogIn, IoIosLogOut, IoIosCreate } from "react-icons/io";
-import { BiStats } from "react-icons/bi";
-import { useDispatch } from "react-redux";
-import { setAlert, removeAlert } from "../features/alert";
-import { GiMountaintop } from "react-icons/gi";
-import { useSession, signOut } from "next-auth/react";
-import styles from "../styles/Nav.module.scss";
+"use client";
 
-import _ from "lodash";
+import { Stack } from "@chakra-ui/react";
+import NextLink from "next/link";
+import {
+  LuChartNoAxesColumn,
+  LuLogOut,
+  LuMountainSnow,
+  LuSquarePen,
+} from "react-icons/lu";
 
-const Nav = () => {
-  const { data: session } = useSession();
-  const dispatch = useDispatch();
-  const toast = useToast();
+import { toaster } from "@/components/ui/Toaster";
+import { COPY } from "@/data/copy";
+import { isGuest, signOut, useSession } from "@/lib/session";
+import { SweepButton } from "./SweepButton";
 
-  const clearAlert = () => {
-    setTimeout(() => {
-      dispatch(removeAlert());
-    }, 3000);
-  };
+// Fixed widths so the buttons match each other. Four (signed in) still fit
+// in a row at the md breakpoint.
+const NAV_BUTTON_WIDTH = { base: "90vw", sm: "xs", md: "40", lg: "48" };
 
-  const logout = async () => {
-    try {
-      await signOut({ redirect: false });
+export const Nav = () => {
+  const session = useSession();
 
-      toast({
-        position: "top",
-        render: () => (
-          <Box
-            borderRadius={"0.3em"}
-            backgroundColor={"#40916c"}
-            padding="2em"
-            mx="auto"
-          >
-            <Text color={"black"} fontWeight={"700"}>
-              See ya friend 👋
-            </Text>
-            <Text color={"black"}>Successfully Logged Out</Text>
-          </Box>
-        ),
-        duration: 3000,
-      });
-    } catch (e) {
-      dispatch(
-        setAlert({
-          msg: "Error Logging Out, Try Again.",
-          alertType: "error",
-        })
-      );
-    }
-    clearAlert();
+  // Guests never logged in (the demo started from New Trail or Edit), so
+  // their way out says what it ends. The owner keeps "Log out".
+  const isInDemo = isGuest(session);
+
+  const logOut = () => {
+    signOut();
+    toaster.create({
+      type: "success",
+      ...(isInDemo ? COPY.demoExited : COPY.logout),
+    });
   };
 
   return (
     <Stack
-      direction={["column", "column", "row"]}
+      as="nav"
+      direction={{ base: "column", md: "row" }}
       justify="center"
-      alignContent="center"
-      px="1em"
-      mt="3em"
-      spacing={["3", "3", "1"]}
-      className="nav-container"
+      paddingX="4"
+      marginTop="8"
+      gap="3"
     >
-      <Link href="/trails" passHref>
-        <Button
-          p="0.8em"
-          w={["90vw", "60vw", "15vw"]}
-          borderColor="#40916c"
-          variant="outline"
-          letterSpacing="1px"
-          fontWeight="500"
-          textColor="white"
-          rightIcon={<GiMountaintop size="1.2em" />}
-          className={styles.btn}
-        >
-          TRAILS
-        </Button>
-      </Link>
+      <SweepButton asChild size="lg" width={NAV_BUTTON_WIDTH}>
+        <NextLink href="/trails">
+          {COPY.nav.trails} <LuMountainSnow />
+        </NextLink>
+      </SweepButton>
 
-      <Link href="/statistics" passHref>
-        <Button
-          p="0.8em"
-          w={["90vw", "60vw", "15vw"]}
-          borderColor="#40916c"
-          variant="outline"
-          letterSpacing="1px"
-          fontWeight="500"
-          textColor="white"
-          rightIcon={<BiStats size="1.2em" />}
-          className={styles.btn}
-        >
-          STATS
-        </Button>
-      </Link>
-      {session ? (
+      <SweepButton asChild size="lg" width={NAV_BUTTON_WIDTH}>
+        <NextLink href="/statistics">
+          {COPY.nav.stats} <LuChartNoAxesColumn />
+        </NextLink>
+      </SweepButton>
+
+      {/* Signing in isn't a menu item: visitors start the demo from New Trail
+          or Edit (DemoActionLink), and the owner signs in at /login. */}
+      {session && (
         <>
-          <Link href="/trails/create" passHref>
-            <Button
-              p="0.8em"
-              w={["90vw", "60vw", "15vw"]}
-              borderColor="#40916c"
-              variant="outline"
-              letterSpacing="1px"
-              fontWeight="500"
-              textColor="white"
-              rightIcon={<IoIosCreate size="1.2em" />}
-              className={styles.btn}
-            >
-              CREATE
-            </Button>
-          </Link>
-          <Button
-            p="0.8em"
-            w={["90vw", "60vw", "15vw"]}
-            borderColor="#40916c"
-            variant="outline"
-            letterSpacing="1px"
-            fontWeight="500"
-            _focus={{ outline: "none" }}
-            onClick={logout}
-            textColor="red.300"
-            rightIcon={<IoIosLogOut />}
-            className={styles.btn}
+          <SweepButton asChild size="lg" width={NAV_BUTTON_WIDTH}>
+            <NextLink href="/trails/create">
+              {COPY.nav.create} <LuSquarePen />
+            </NextLink>
+          </SweepButton>
+          <SweepButton
+            size="lg"
+            width={NAV_BUTTON_WIDTH}
+            colorPalette="red"
+            onClick={logOut}
           >
-            LOG OUT
-          </Button>
+            {isInDemo ? COPY.nav.exitDemo : COPY.nav.logOut} <LuLogOut />
+          </SweepButton>
         </>
-      ) : (
-        <Link href="/login" passHref>
-          <Button
-            p="0.8em"
-            w={["90vw", "60vw", "15vw"]}
-            borderColor="#40916c"
-            variant="outline"
-            letterSpacing="1px"
-            fontWeight="500"
-            _focus={{ outline: "none" }}
-            textColor="white"
-            rightIcon={<IoIosLogIn />}
-            className={styles.btn}
-          >
-            LOG IN
-          </Button>
-        </Link>
       )}
     </Stack>
   );
 };
-
-export default Nav;

@@ -1,52 +1,75 @@
-import { Heading, Box } from "@chakra-ui/react";
-import Link from "next/link";
+import { Box, Heading, Link } from "@chakra-ui/react";
+import NextLink from "next/link";
+import type { ReactNode } from "react";
 
-const PageContainer = ({ children, title }) => (
-  <Box
-    maxH="100%"
-    minH="100vh"
-    maxW="100%"
-    textAlign="left"
-    opacity="1"
-    mb="1.5rem"
-  >
+import { COPY } from "@/data/copy";
+
+// The fade under the sticky header, also used as the gap above the page's
+// content. At the top of the page the fade then only covers empty space, and
+// content starts fading as it scrolls up into it.
+const HEADER_FADE_HEIGHT = "8";
+
+type PageContainerProps = {
+  children: ReactNode;
+  title?: string;
+};
+
+/** Page shell with the sticky site name linking home. */
+export const PageContainer = ({ children, title }: PageContainerProps) => (
+  <Box minHeight="100vh" marginBottom="6">
     <Box
       position="sticky"
       top="0"
-      zIndex={100}
-      bgGradient="linear-gradient(to-t,rgba(14,17,23,0),rgba(14,17,23, 1) 40%)"
+      zIndex="sticky"
+      // The page's own background (Chakra paints the body with "bg"), so the
+      // header itself is invisible and content just disappears under it.
+      bg="bg"
+      // A strip below the header that fades from its color to clear, so
+      // content scrolling up fades out instead of being cut off at its edge.
+      // Clicks pass through it to the page underneath.
+      _after={{
+        content: '""',
+        position: "absolute",
+        top: "100%",
+        insetX: "0",
+        height: HEADER_FADE_HEIGHT,
+        bgGradient: "to-b",
+        gradientFrom: "bg",
+        gradientTo: "transparent",
+        pointerEvents: "none",
+      }}
     >
-      <Link href="/" passHref>
-        <Heading
-          fontSize={["1em", "1.5em"]}
-          bgGradient="linear(to-t, #2d6a4f 30%,#40916c 70%)"
-          bgClip="text"
-          letterSpacing="0.1em"
-          fontWeight="700"
-          p="1rem 1.5rem"
-          cursor="pointer"
-          display="inline-block"
-        >
-          THROUGH THE WOODS
-        </Heading>
+      <Link
+        asChild
+        display="inline-block"
+        paddingY="4"
+        paddingX="6"
+        fontSize={{ base: "md", sm: "2xl" }}
+        fontWeight="bold"
+        letterSpacing="0.1em"
+        color="forest.500"
+        textDecoration="none"
+      >
+        <NextLink href="/" aria-label={COPY.site.homeLinkLabel}>
+          {COPY.site.heading}
+        </NextLink>
       </Link>
     </Box>
 
-    <Box maxH="100%" minH="100vh" mt="2rem">
+    <Box marginTop={HEADER_FADE_HEIGHT}>
       {title && (
-        <Heading as="h2" fontSize="2rem" letterSpacing="2px">
+        <Heading
+          as="h1"
+          fontSize="3xl"
+          letterSpacing="2px"
+          textAlign={{ base: "start", md: "center" }}
+          paddingX="8"
+          marginBottom="8"
+        >
           {title}
         </Heading>
       )}
-
       {children}
     </Box>
   </Box>
 );
-
-PageContainer.defaultProps = {
-  showImg: true,
-  title: "",
-};
-
-export default PageContainer;
