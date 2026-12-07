@@ -2,6 +2,7 @@
 
 import { Skeleton } from "@chakra-ui/react";
 import Image from "next/image";
+import { useState } from "react";
 import type { CSSProperties } from "react";
 
 import type { TrailPhoto } from "@/lib/trail";
@@ -27,7 +28,11 @@ type TrailPhotoImageProps = {
   isAboveTheFold?: boolean;
 };
 
-/** Fills its nearest positioned parent. */
+/**
+ * Fills its nearest positioned parent. A skeleton holds the space until the
+ * photo has downloaded (or failed to), and for an upload, until it has been
+ * read from IndexedDB.
+ */
 export const TrailPhotoImage = ({
   photo,
   alt,
@@ -36,23 +41,38 @@ export const TrailPhotoImage = ({
   isAboveTheFold = false,
 }: TrailPhotoImageProps) => {
   const src = usePhotoSrc(photo);
+  // Which src finished, rather than a boolean, so a new photo in the same
+  // spot shows the skeleton again without resetting state in an effect.
+  const [settledSrc, setSettledSrc] = useState<string>();
+  const isLoading = !src || settledSrc !== src;
 
-  if (!src) {
-    return <Skeleton position="absolute" inset="0" />;
-  }
+  const markSettled = () => setSettledSrc(src);
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes={sizes}
-      // What Next.js recommends for above-the-fold images, over `preload`.
-      loading={isAboveTheFold ? "eager" : "lazy"}
-      fetchPriority={isAboveTheFold ? "high" : "auto"}
-      style={FIT_STYLES[fit]}
-      // Object URLs point into this browser, so Next's optimizer can't fetch them.
-      unoptimized={photo.kind === "uploaded"}
-    />
+    <>
+      {/* Under the image, which covers it as soon as it paints. */}
+      {isLoading && (
+        <Skeleton position="absolute" inset="0" borderRadius="inherit" />
+      )}
+      {src && (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          // What Next.js recommends for above-the-fold images, over `preload`.
+          loading={isAboveTheFold ? "eager" : "lazy"}
+          fetchPriority={isAboveTheFold ? "high" : "auto"}
+          style={FIT_STYLES[fit]}
+          // Object URLs point into this browser, so Next's optimizer can't fetch them.
+          unoptimized={photo.kind === "uploaded"}
+          // next/image also calls these for a photo that finished before
+          // hydration, so a cached photo doesn't keep its skeleton.
+          onLoad={markSettled}
+          // A broken photo stops pulsing; the browser shows its alt text.
+          onError={markSettled}
+        />
+      )}
+    </>
   );
 };
