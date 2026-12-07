@@ -1,34 +1,63 @@
-import { Container, Stack, Text, Button } from "@chakra-ui/react";
-import TrailBox from "./TrailBox";
-import Link from "next/link";
-import styles from "../styles/Trails.module.scss";
-import _ from "lodash";
+"use client";
 
-const Recent = ({ trails }) => {
+import { Container, Flex, Heading, SimpleGrid } from "@chakra-ui/react";
+import NextLink from "next/link";
+import { LuArrowRight } from "react-icons/lu";
+
+import { COPY } from "@/data/copy";
+import { useTrails } from "@/lib/trailStore";
+import { RECENT_SECTION_ID } from "./recentSection";
+import { SweepButton } from "./SweepButton";
+import { TrailCard } from "./TrailCard";
+
+const RECENT_TRAIL_COUNT = 3;
+
+/** The landing page's newest trails, as a row of photo cards. */
+export const Recent = () => {
+  const recentTrails = useTrails().slice(0, RECENT_TRAIL_COUNT);
+
   return (
     <Container
-      h={"60vh"}
-      borderRadius="0.5em"
-      m="1em"
-      maxW={["90%", "70%", "50%", "30%"]}
+      as="section"
+      id={RECENT_SECTION_ID}
+      maxWidth="6xl"
+      paddingY="16"
+      // Leaves room above the heading when the scroll hint jumps here.
+      scrollMarginTop="8"
     >
-      <Text fontSize={"2em"} fontStyle="bold" letterSpacing={"2px"}>
-        Recently Added
-      </Text>
+      {/* Set like the statistics page's section headings: the journal serif
+          in sentence case, ruled off underneath. */}
+      <Flex
+        justify="space-between"
+        align="flex-end"
+        wrap="wrap"
+        gap="4"
+        paddingBottom="4"
+        marginBottom="6"
+        borderBottomWidth="1px"
+        borderColor="border.muted"
+      >
+        <Heading
+          as="h2"
+          fontFamily="journal"
+          fontSize={{ base: "3xl", md: "4xl" }}
+          fontWeight="medium"
+          lineHeight="1.1"
+        >
+          {COPY.home.recentHeading}
+        </Heading>
+        <SweepButton asChild size="sm">
+          <NextLink href="/trails">
+            {COPY.home.viewAll} <LuArrowRight />
+          </NextLink>
+        </SweepButton>
+      </Flex>
 
-      <Stack my="1em" spacing={"0.5em"}>
-        {trails.map((trail: any) => {
-          return <TrailBox key={trail.id} trail={trail} recent={true} />;
-        })}
-      </Stack>
-
-      <Link href="/trails" passHref>
-        <Button variant="outline" className={styles.btn}>
-          View All Trails
-        </Button>
-      </Link>
+      <SimpleGrid columns={{ base: 1, md: 3 }} gap="4">
+        {recentTrails.map((trail) => (
+          <TrailCard key={trail.id} trail={trail} headingLevel="h3" />
+        ))}
+      </SimpleGrid>
     </Container>
   );
 };
-
-export default Recent;
