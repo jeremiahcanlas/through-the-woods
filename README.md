@@ -54,7 +54,7 @@ The site started in 2021 on Next.js 12 (Pages Router), with a Strapi backend, Ne
 
 ## Getting started
 
-Requires Node.js 20.9 or later.
+Requires Node.js 20.9 or later. `.nvmrc` pins Node 24, which `nvm use` and Netlify both read; without it, Netlify builds with the Node version saved in the site's settings (16, from the old app), which Next 16 refuses.
 
 ```sh
 cp .env.example .env.local   # then add your Mapbox token
