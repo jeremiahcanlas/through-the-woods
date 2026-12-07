@@ -1,0 +1,60 @@
+/* The header clips the cover photo, which overflows it while the parallax runs.
+   `clip` rather than `hidden`, because `hidden` makes the header a scroll
+   container. The view timeline names the header's trip through the viewport. */
+.header {
+  overflow: clip;
+  view-timeline: --home-header block;
+}
+
+/* The cover photo behind the hero, dimmed further by the scrim above it. */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.55;
+}
+
+/* Darkens the top for the title and fades into the page color at the bottom,
+   so the hero has no hard edge where the page continues. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.45),
+    rgb(0 0 0 / 0.25) 45%,
+    var(--chakra-colors-bg)
+  );
+}
+
+/* Parallax: while the header scrolls through the viewport, the cover drifts
+   the opposite way within it, so it seems to move slower than the page and sit
+   farther back. The scroll position drives the animation directly (no JS), in
+   both scroll directions. Browsers without scroll-driven animations, and
+   visitors who prefer reduced motion, get the still cover above. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cover {
+      /* Spare photo above and below the header: 20% of its height each way.
+         Kept small because the hero is a full screen tall, and more spare
+         would stretch the photo past the file's resolution. */
+      inset: -20% 0;
+      animation: cover-parallax linear both;
+      /* After the shorthand, which would reset it. */
+      animation-timeline: --home-header;
+    }
+  }
+}
+
+/* Runs from the header entering at the bottom of the viewport to leaving at the
+   top. 14% of the cover's height (1.4x the header's) is 20% of the header's,
+   the spare, so the photo's edge never shows. */
+@keyframes cover-parallax {
+  from {
+    transform: translateY(-14%);
+  }
+  to {
+    transform: translateY(14%);
+  }
+}

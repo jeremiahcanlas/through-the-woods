@@ -1,0 +1,19 @@
+html,
+body {
+  scrollbar-color: black black;
+}
+
+body {
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

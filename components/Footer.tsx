@@ -1,27 +1,49 @@
-import { Text, Container, Link, Icon } from "@chakra-ui/react";
-import { ImInstagram } from "react-icons/im";
+import { Box, Container, Flex, Text } from "@chakra-ui/react";
 
-const Footer = () => (
-  <Container textAlign="center" py="0.8em" minW="100%" my="1px">
-    <Link
-      href="https://instagram.com/_through_the_woods"
-      isExternal
-      cursor="pointer"
-      _focus={{ outline: "none" }}
+import { COPY } from "@/data/copy";
+import { FooterLink } from "./FooterLink";
+
+/**
+ * Site name on one side; on the other, where to report a problem and the
+ * author's credit and portfolio link.
+ */
+export const Footer = () => (
+  <Box as="footer" borderTopWidth="1px" borderColor="border.muted">
+    <Container
+      maxWidth="6xl"
+      display="flex"
+      flexDirection={{ base: "column", sm: "row" }}
+      justifyContent="space-between"
+      alignItems="center"
+      gap="2"
+      paddingY="8"
     >
-      <Icon
-        as={ImInstagram}
-        color="gray.200"
-        fontSize="1.4em"
-        mb="1em"
-        opacity="0.8"
-        _hover={{ opacity: "1", color: "smoke" }}
-      />
-    </Link>
-    <Text fontWeight="200" fontSize="0.8em" letterSpacing="1px">
-      {new Date().getFullYear()} Through the Woods
-    </Text>
-  </Container>
+      <Text
+        fontSize="sm"
+        fontWeight="bold"
+        letterSpacing="0.1em"
+        color="forest.500"
+      >
+        {COPY.site.heading}
+      </Text>
+      <Flex
+        align="center"
+        gap={{ base: "2", sm: "6" }}
+        direction={{ base: "column", sm: "row" }}
+        fontSize="sm"
+        color="fg.muted"
+        letterSpacing="1px"
+      >
+        <FooterLink href={COPY.footer.issuesUrl}>
+          {COPY.footer.reportIssue}
+        </FooterLink>
+        <Text>
+          {COPY.footer.copyright(new Date().getFullYear())}{" "}
+          <FooterLink href={COPY.footer.authorUrl}>
+            {COPY.footer.authorName}
+          </FooterLink>
+        </Text>
+      </Flex>
+    </Container>
+  </Box>
 );
-
-export default Footer;
