@@ -1,0 +1,19 @@
+# Weekly grouped PR for minor and patch updates (template in jeremiahcanlas/dependency-watch).
+# Major upgrades are left out; they show up in the weekly dependency report issue.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00" # an hour after the report, so the issue is already up to date
+      timezone: "America/New_York"
+    groups:
+      # All minor and patch updates arrive together in one PR instead of one PR per package
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Major upgrades usually need code changes, so they stay in the report for a person to do
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
