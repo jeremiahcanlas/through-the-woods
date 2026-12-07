@@ -1,0 +1,13 @@
+# Lint, type check and build on every pull request, Dependabot's included.
+# The steps live in jeremiahcanlas/dependency-watch.
+name: PR checks
+
+on:
+  pull_request:
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+jobs:
+  pr-checks:
+    permissions:
+      contents: read
+    uses: jeremiahcanlas/dependency-watch/.github/workflows/pr-checks.yml@main
