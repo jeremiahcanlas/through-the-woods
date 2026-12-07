@@ -1,0 +1,40 @@
+/* Overrides for mapbox-gl.css. Each selector starts at the .map wrapper so it
+   outranks Mapbox's own single-class rules. */
+
+/* Mapbox sets Helvetica on the whole map; use the site's font instead. Its
+   12px size stays, which suits the attribution. */
+.map :global(.mapboxgl-map) {
+  font-family: inherit;
+}
+
+/* Mapbox gives popups a white card and a tip. TrailPopup draws its own card,
+   and the ring around the selected pin shows which trail it belongs to. */
+.map :global(.mapboxgl-popup-content) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.map :global(.mapboxgl-popup-tip) {
+  display: none;
+}
+
+/* Mapbox's terms require the attribution, so it's restyled for the dark theme
+   rather than hidden. */
+.map :global(.mapboxgl-ctrl.mapboxgl-ctrl-attrib) {
+  background-color: var(--chakra-colors-black-alpha-700);
+}
+
+.map :global(.mapboxgl-ctrl-attrib a) {
+  color: var(--chakra-colors-fg-muted);
+}
+
+.map :global(.mapboxgl-ctrl-attrib a:hover) {
+  color: var(--chakra-colors-fg);
+}
+
+/* On narrow maps the attribution collapses into an "i" button drawn for light
+   backgrounds; inverting it makes a dark button with a light icon. */
+.map :global(.mapboxgl-ctrl-attrib-button) {
+  filter: invert(1);
+}
