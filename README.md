@@ -129,4 +129,5 @@ theme.ts      Chakra system: colors (`forest`, `night`), fonts (`brand`, `journa
 - **The owner hash** separates fields with `:`, not `$`, because Next's `.env` loader expands `$name`.
 - **Mapbox attribution** is required by its terms. It's restyled in `TrailMap.module.css`; don't hide it.
 - **`CLUSTER_COUNT_FONT`** (`components/map/trailMapLayers.ts`) must be a font stack the map style already loads. Update it if the style's fonts change.
+- **`npm install` warns `ERESOLVE overriding peer dependency`** three times. ESLint 10 is newer than the versions `eslint-plugin-react`, `-import` and `-jsx-a11y` (bundled by `eslint-config-next`) list as supported. Their rules still run, so the warning is harmless; it goes away once those plugins support ESLint 10.
 - **Base map colors** are replaced in code (`components/map/baseMapTheme.ts`), so recoloring those layers in Mapbox Studio has no effect.
