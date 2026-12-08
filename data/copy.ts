@@ -86,6 +86,8 @@ export const COPY = {
       "The map needs a Mapbox token: add NEXT_PUBLIC_MAPBOX_TOKEN to .env.local.",
     webGlUnavailable:
       "The map can't be shown because WebGL is turned off or not supported in this browser.",
+    loadFailed: "The map couldn't load here, but every trail is still in the tiles.",
+    toTiles: "Browse the tiles",
   },
   stats: {
     title: "Statistics",

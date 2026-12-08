@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Map, {
   Layer,
   Source,
+  type ErrorEvent as MapErrorEvent,
   type MapMouseEvent,
   type MapRef,
 } from "react-map-gl/mapbox";
@@ -16,6 +17,7 @@ import { getBounds } from "@/lib/geo";
 import { MAP_STYLE_URL, MAPBOX_TOKEN } from "@/lib/mapbox";
 import { isMapped, type MappedTrail, type Trail } from "@/lib/trail";
 import { applyBaseMapTheme } from "./baseMapTheme";
+import { MapLoadFailedNotice } from "./MapLoadFailedNotice";
 import { MapNotice } from "./MapNotice";
 import styles from "./TrailMap.module.css";
 import {
@@ -47,6 +49,22 @@ const supportsWebGl2 = (): boolean => {
   }
 };
 
+// Mapbox answers 401 when the token is invalid and 403 when its URL
+// restrictions leave out this site (localhost, for one). Every request after
+// that fails too, starting with the style, so the map would stay blank.
+const TOKEN_REFUSED_STATUSES = [401, 403];
+
+const isTokenRefusal = ({ error }: MapErrorEvent): boolean =>
+  "status" in error &&
+  typeof error.status === "number" &&
+  TOKEN_REFUSED_STATUSES.includes(error.status);
+
+// With reuseMaps, a map whose token was refused is kept like any other and
+// handed back on the next visit, still blank and without firing its error
+// again. Remembering the refusal for the rest of the visit shows the notice
+// straight away instead.
+let wasTokenRefused = false;
+
 type TrailFeatureProperties = { id: string };
 
 const toFeatureCollection = (
@@ -72,6 +90,9 @@ export const TrailMap = ({ trails }: TrailMapProps) => {
   // This module only loads in the browser (see TrailMapLoader), so the
   // check can run during the first render.
   const [canDrawMap] = useState(supportsWebGl2);
+  const [isTokenRefused, setIsTokenRefused] = useState(
+    () => wasTokenRefused
+  );
   const [selectedTrailId, setSelectedTrailId] = useState<string>();
   const [cursor, setCursor] = useState<string>();
   const mapRef = useRef<MapRef>(null);
@@ -101,9 +122,24 @@ export const TrailMap = ({ trails }: TrailMapProps) => {
     return <MapNotice message={COPY.map.webGlUnavailable} />;
   }
 
+  if (isTokenRefused) {
+    return <MapLoadFailedNotice />;
+  }
+
   const showTrailAt = (event: MapMouseEvent) => {
     setCursor("pointer");
     setSelectedTrailId(getTrailIdAt(event));
+  };
+
+  const showNoticeIfTokenRefused = (event: MapErrorEvent) => {
+    // Passing onError stops react-map-gl logging errors itself. Keeping them
+    // in the console still tells the site owner why the map failed.
+    console.error(event.error);
+
+    if (isTokenRefusal(event)) {
+      wasTokenRefused = true;
+      setIsTokenRefused(true);
+    }
   };
 
   return (
@@ -132,6 +168,7 @@ export const TrailMap = ({ trails }: TrailMapProps) => {
         style={MAP_SIZE}
         // Recolors the base map before its first frame is drawn.
         onStyleData={applyBaseMapTheme}
+        onError={showNoticeIfTokenRefused}
       >
         <Source
           id={TRAILS_SOURCE_ID}

@@ -32,7 +32,7 @@ Requires Node.js 20.9+. `.nvmrc` pins Node 24, which Netlify also reads.
 ```sh
 cp .env.example .env.local   # then add your Mapbox token
 npm install
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:3013
 ```
 
 | Script              | What it does                                |
@@ -47,7 +47,7 @@ npm run dev                  # http://localhost:3000
 
 | Variable                          | Used for |
 | --------------------------------- | -------- |
-| `NEXT_PUBLIC_MAPBOX_TOKEN`        | The map and pin lookups. Without it the map shows a notice and trails save without a pin. The token needs access to the custom style in `MAP_STYLE_URL` (`lib/mapbox.ts`). |
+| `NEXT_PUBLIC_MAPBOX_TOKEN`        | The map and pin lookups. Without it the map shows a notice and trails save without a pin. The token needs access to the custom style in `MAP_STYLE_URL` (`lib/mapbox.ts`). If it has URL restrictions, list each local address with its port (`npm run dev` uses `localhost:3013`). When Mapbox refuses the token (401 or 403), the map is replaced with a notice linking to the tiles view. |
 | `NEXT_PUBLIC_OWNER_PASSWORD_HASH` | Owner sign-in at `/login`. Without it, only the guest demo can sign in. |
 
 To set the owner password, run `node scripts/hash-owner-password.mjs`, type the password (12+ characters), and paste the printed line into `.env.local` and your host's environment variables. `NEXT_PUBLIC_` values are built into the JavaScript, so rebuild after changing them.
