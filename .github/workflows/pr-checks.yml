@@ -1,5 +1,5 @@
-# Lint, type check and build on every pull request, Dependabot's included.
-# The steps live in jeremiahcanlas/dependency-watch.
+# Lint, type check and build on every pull request, Dependabot's included, plus a
+# review of new dependencies. The steps live in jeremiahcanlas/dependency-watch.
 name: PR checks
 
 on:
