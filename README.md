@@ -115,7 +115,7 @@ theme.ts      Chakra system: colors (`forest`, `night`), fonts (`brand`, `journa
 - **Dates and numbers** are formatted through `lib/format.ts`, which pins the locale and time zone so server and client render the same text.
 - **Forms** are uncontrolled and read with `FormData`. `validateTrailForm` (`lib/trailForm.ts`) checks them, using the limits in `TRAIL_FIELD_LIMITS`. `useFieldErrors` decides when messages show.
 - **Trails search and view** live in the URL (`?q=`, `/trails` vs `/trails/map`). The `(browse)` layout calls `connection()` so the server can read the query.
-- **Dependencies**: every Monday a workflow from [dependency-watch](https://github.com/jeremiahcanlas/dependency-watch) updates the `dependency-report` issue, and Dependabot opens one PR with the minor and patch updates (`.github/`). Major upgrades are done by hand.
+- **Dependencies**: on Mondays Dependabot (`.github/dependabot.yml`) opens one PR with the minor and patch updates and a separate PR for each major. To skip a major, comment `@dependabot ignore this major version` on its PR. `@types/node` majors are skipped on purpose: bump them by hand when `.nvmrc` moves to a new Node. Vulnerabilities show up as Dependabot alerts in the Security tab, with their own fix PRs.
 - **Pull requests**, Dependabot's included, run lint, type check and build through the shared PR checks workflow (`.github/workflows/pr-checks.yml`, also from dependency-watch). Copilot's reviews follow `.github/copilot-instructions.md`; keep it in step with these conventions.
 - **Lint and types**: `any` is a lint error. `noUnusedLocals` is off because Next's generated files trip it; ESLint's `no-unused-vars` covers it instead.
 
