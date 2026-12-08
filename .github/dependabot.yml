@@ -1,5 +1,5 @@
-# Weekly grouped PR for minor and patch updates (template in jeremiahcanlas/dependency-watch).
-# Major upgrades are left out; they show up in the weekly dependency report issue.
+# Dependabot: one weekly PR for minor and patch updates, and a separate PR for each major.
+# Template in jeremiahcanlas/dependency-watch.
 version: 2
 updates:
   - package-ecosystem: "npm"
@@ -7,13 +7,15 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "09:00" # an hour after the report, so the issue is already up to date
+      time: "09:00"
       timezone: "America/New_York"
     groups:
-      # All minor and patch updates arrive together in one PR instead of one PR per package
+      # Minor and patch updates arrive together in one PR. Majors aren't grouped,
+      # so each one gets its own PR to test and merge (or skip) on its own.
       minor-and-patch:
         update-types: ["minor", "patch"]
     ignore:
-      # Major upgrades usually need code changes, so they stay in the report for a person to do
-      - dependency-name: "*"
+      # @types/node should match the Node version in .nvmrc, not the newest Node,
+      # so its majors are bumped by hand when the repo moves to a new Node.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
