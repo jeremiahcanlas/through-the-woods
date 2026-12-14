@@ -16,8 +16,8 @@
     "@chakra-ui/react": "^3.38.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
-    "mapbox-gl": "^3.36.1",
-    "next": "^16.5.0",
+    "mapbox-gl": "^3.37.0",
+    "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
@@ -25,11 +25,11 @@
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",
-    "eslint-config-next": "^16.5.0",
+    "eslint-config-next": "^16.5.1",
     "typescript": "^6.0.3"
   }
 }
