@@ -14,6 +14,19 @@
   opacity: 0.55;
 }
 
+/* The placeholder: the tiny inlined copy, stretched and blurred, shown until
+   the photo (CoverPhoto) fades in over it. On a pseudo-element so the blur
+   doesn't reach the photo. Scaled up so the blur's light edge falls outside
+   the frame. */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cover-placeholder) center / cover no-repeat;
+  filter: blur(24px);
+  transform: scale(1.12);
+}
+
 /* Darkens the top for the title and fades into the page color at the bottom,
    so the hero has no hard edge where the page continues. */
 .scrim {

@@ -104,8 +104,8 @@ components/   UI
 data/         Published trails, accounts, all user-facing copy
 docs/         README screenshots
 lib/          Types, stores, formatting and helpers
-public/       Home cover and trail photos (trails/<id>/)
-scripts/      hash-owner-password.mjs
+public/       Home cover (cover.jpg, encoded copies in cover/) and trail photos (trails/<id>/)
+scripts/      hash-owner-password.mjs, generate-cover.mjs
 theme.ts      Chakra system: colors (`forest`, `night`), fonts (`brand`, `journal`), recipe overrides
 ```
 
@@ -125,7 +125,8 @@ theme.ts      Chakra system: colors (`forest`, `night`), fonts (`brand`, `journa
 - **Font variables** (`app/fonts.ts`) must be set on `<html>`. Chakra declares its tokens on `:root`, so a variable set lower down is never seen.
 - **`body::after` in `app/globals.css`** is a 1px `backdrop-filter` pixel. Without it, Chrome and Brave on macOS draw darker bands behind photos in production builds. Check a production build on a Mac before removing it.
 - **`overflow: clip`, not `hidden`,** around the home header. A `hidden` box becomes a scroll container and freezes the CSS-only parallax.
-- **Image qualities** must be listed in `images.qualities` (`next.config.ts`). The home cover uses 60.
+- **Image qualities** other than the default 75 must be listed in `images.qualities` (`next.config.ts`), or Next refuses them.
+- **The home cover** (`public/cover/`) is pre-encoded by `node scripts/generate-cover.mjs` from `public/cover.jpg` and served as plain files in a `<picture>` (AVIF, WebP fallback), not through `next/image`. Through `/_next/image` it was encoded on the first request for each width and format: up to 1.4 s before the first byte in dev and about 0.4 s in production, again after every deploy on Netlify, whose Image CDN also served WebP (236 KB) instead of AVIF (122 KB). Widths and qualities live in `components/coverImage.ts`, which the script reads too; rerun it after changing either or the photo, and commit the output. `public/cover.jpg` is still imported for the build-time blur placeholder, which the header shows blurred behind the photo. `CoverPhoto` (a client component, only for this) keeps the photo transparent until its load event, then fades it in; it also checks `img.complete` on mount, because the photo can finish loading before React hydrates and listens for that event.
 - **The owner hash** separates fields with `:`, not `$`, because Next's `.env` loader expands `$name`.
 - **Mapbox attribution** is required by its terms. It's restyled in `TrailMap.module.css`; don't hide it.
 - **`CLUSTER_COUNT_FONT`** (`components/map/trailMapLayers.ts`) must be a font stack the map style already loads. Update it if the style's fonts change.
