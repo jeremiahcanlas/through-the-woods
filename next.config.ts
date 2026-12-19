@@ -2,12 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Next only serves qualities listed here; 60 is for the home cover, which
-    // sits under a dark gradient.
-    qualities: [60, 75],
-    // AVIF first, for browsers that accept it: the home cover is about a third
-    // the size of the WebP version. Each format is encoded on its first request
-    // and cached separately.
+    // For trail photos; the home cover is pre-encoded (see README). They use
+    // the default quality, 75, so `qualities` needs no entry. AVIF first, for
+    // browsers that accept it: about half the size of WebP. Each format is
+    // encoded on its first request and cached separately (on Netlify its Image
+    // CDN does the encoding, and may pick WebP).
     formats: ["image/avif", "image/webp"],
   },
   experimental: {
