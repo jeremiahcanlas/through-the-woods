@@ -18,8 +18,8 @@ import { Nav } from "./Nav";
 import { RECENT_SECTION_ID } from "./recentSection";
 
 // The placeholder is only known at build time, so it reaches the stylesheet
-// as a custom property (TypeScript's CSSProperties doesn't list those).
-const coverStyle: CSSProperties & Record<"--cover-placeholder", string> = {
+// as a custom property (typed in types/css.d.ts).
+const coverStyle: CSSProperties = {
   "--cover-placeholder": `url(${coverImage.blurDataURL})`,
 };
 const TREES_WIDTH = 240;
@@ -79,13 +79,13 @@ export const Header = () => {
           // ahead of other images.
           loading="eager"
           fetchPriority="high"
-          style={{ margin: "0 auto" }}
+          className={styles.trees}
         />
         <Heading
           as="h1"
           fontFamily="brand"
           fontSize={{ base: "3xl", sm: "5xl", lg: "6xl" }}
-          lineHeight="1.1"
+          lineHeight="heading"
           letterSpacing="0.06em"
           // Lighter than the brand green so it reads over the photo's snow
           // (about 7:1 there; forest.500 managed under 4:1).

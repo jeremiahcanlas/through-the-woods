@@ -13,7 +13,7 @@ export const TrailSearchStatus = () => {
   const { query, trails } = useSearchedTrails();
 
   return (
-    <Text role="status" color="fg.muted" fontSize="sm" letterSpacing="1px">
+    <Text role="status" color="fg.muted" fontSize="sm" letterSpacing="label">
       {COPY.trails.resultCount(trails.length, query)}
     </Text>
   );

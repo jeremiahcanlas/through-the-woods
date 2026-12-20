@@ -11,7 +11,12 @@ import {
 import { useMemo } from "react";
 
 import { COPY } from "@/data/copy";
-import { formatNumber, formatTotalDuration } from "@/lib/format";
+import {
+  formatKilometres,
+  formatMetres,
+  formatNumber,
+  formatTotalDuration,
+} from "@/lib/format";
 import { getTrailStats } from "@/lib/stats";
 import { useTrails } from "@/lib/trailStore";
 import { PageContainer } from "../PageContainer";
@@ -21,9 +26,6 @@ import { StatSection } from "./StatSection";
 import { StatTotal } from "./StatTotal";
 import { TrailRecords } from "./TrailRecords";
 import { TrailRidge } from "./TrailRidge";
-
-const formatKilometres = (value: number) => `${formatNumber(value)} km`;
-const formatMetres = (value: number) => `${formatNumber(value)} m`;
 
 /**
  * The statistics page: every trail drawn as a ridgeline, the totals, the

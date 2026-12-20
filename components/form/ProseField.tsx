@@ -31,7 +31,7 @@ export const ProseField = ({
       label={label}
       error={error}
       length={{ current: length, max: maxLength }}
-      maxWidth="65ch"
+      maxWidth="reading"
     >
       <Textarea
         name={name}
@@ -42,7 +42,7 @@ export const ProseField = ({
         onChange={(event) => setLength(event.currentTarget.value.length)}
         fontFamily="journal"
         fontSize="lg"
-        lineHeight="1.7"
+        lineHeight="prose"
         minHeight="12rem"
         maxHeight="70vh"
         resize="vertical"

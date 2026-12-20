@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 
 const REDIRECT_DELAY_SECONDS = 3;
 const ONE_SECOND_MS = 1000;
@@ -19,7 +20,7 @@ export const NotFoundRedirect = () => {
       ONE_SECOND_MS
     );
     const redirect = setTimeout(
-      () => router.push("/"),
+      () => router.push(ROUTES.home),
       REDIRECT_DELAY_SECONDS * ONE_SECOND_MS
     );
 

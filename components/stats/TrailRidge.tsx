@@ -5,13 +5,12 @@ import NextLink from "next/link";
 import { useState } from "react";
 
 import { COPY } from "@/data/copy";
-import { formatNumber } from "@/lib/format";
+import { formatKilometres, formatMetres } from "@/lib/format";
+import { ROUTES } from "@/lib/routes";
 import type { RidgePeak } from "@/lib/stats";
 import styles from "./TrailRidge.module.css";
 
 const RIDGE_HEIGHT = { base: "40", md: "64" };
-
-const formatKilometres = (value: number) => `${formatNumber(value)} km`;
 
 /** The peak's outline, left foot to summit to right foot, in km and metres. */
 const toPeakPath = ({ trail, startKm }: RidgePeak, baselineM: number) => {
@@ -28,7 +27,7 @@ const describePeak = ({ trail }: RidgePeak) =>
   COPY.stats.ridge.peakLabel(
     trail.title,
     formatKilometres(trail.distanceKm),
-    `${formatNumber(trail.elevationM)} m`
+    formatMetres(trail.elevationM)
   );
 
 type TrailRidgeProps = {
@@ -82,7 +81,7 @@ export const TrailRidge = ({
           {peaks.map((peak) => (
             <NextLink
               key={peak.trail.id}
-              href={`/trails/${peak.trail.id}`}
+              href={ROUTES.trail(peak.trail.id)}
               aria-label={describePeak(peak)}
               className={styles.peakLink}
               data-active={peak === activePeak || undefined}

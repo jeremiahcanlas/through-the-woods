@@ -13,7 +13,7 @@ export const TrailTilesView = () => {
   const { trails } = useSearchedTrails();
 
   return (
-<SimpleGrid columns={{ base: 1, md: 3 }} gap="4" width="full">
+    <SimpleGrid columns={{ base: 1, md: 3 }} gap="4" width="full">
       {trails.map((trail, index) => (
         <TrailCard
           key={trail.id}

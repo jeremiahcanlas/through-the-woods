@@ -2,8 +2,7 @@ import { Link, Text } from "@chakra-ui/react";
 
 import { COPY } from "@/data/copy";
 import type { PhotoCredit } from "@/lib/trail";
-
-const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
+import { NEW_TAB_LINK_PROPS } from "../newTabLink";
 
 type PhotoAttributionProps = { credit: PhotoCredit };
 
@@ -32,7 +31,7 @@ export const PhotoAttribution = ({ credit }: PhotoAttributionProps) => (
       href={credit.sourceUrl}
       variant="underline"
       focusVisibleRing="inside"
-      {...NEW_TAB}
+      {...NEW_TAB_LINK_PROPS}
     >
       {credit.author}
     </Link>
@@ -42,7 +41,7 @@ export const PhotoAttribution = ({ credit }: PhotoAttributionProps) => (
         href={credit.licenseUrl}
         variant="underline"
         focusVisibleRing="inside"
-        {...NEW_TAB}
+        {...NEW_TAB_LINK_PROPS}
       >
         {credit.license}
       </Link>

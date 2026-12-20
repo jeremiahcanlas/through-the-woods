@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 
+import { prefersReducedMotion } from "./motion";
+
 const DEFAULT_DURATION_MS = 1500;
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 const easeOutCubic = (progress: number) => 1 - (1 - progress) ** 3;
 
@@ -13,8 +14,7 @@ export const useCountUp = (
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches;
-    const animationMs = prefersReducedMotion ? 0 : durationMs;
+    const animationMs = prefersReducedMotion() ? 0 : durationMs;
     let startTime: number | undefined;
     let frameId = 0;
 

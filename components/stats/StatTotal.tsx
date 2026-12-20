@@ -18,9 +18,8 @@ export const StatTotal = ({ value, format, caption }: StatTotalProps) => {
   return (
     <Box>
       <Text
-        fontFamily="journal"
+        textStyle="journal"
         fontSize={{ base: "4xl", xl: "6xl" }}
-        fontWeight="medium"
         lineHeight="1"
         whiteSpace="nowrap"
         // Digits keep one width, so the number doesn't jitter as it counts.

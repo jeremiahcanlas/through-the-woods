@@ -3,16 +3,16 @@
 import { Skeleton } from "@chakra-ui/react";
 import Image from "next/image";
 import { useState } from "react";
-import type { CSSProperties } from "react";
 
 import type { TrailPhoto } from "@/lib/trail";
 import { usePhotoSrc } from "@/lib/usePhotoSrc";
+import styles from "./TrailPhotoImage.module.css";
 
 type PhotoFit = "cover" | "contain";
 
-const FIT_STYLES: Record<PhotoFit, CSSProperties> = {
-  cover: { objectFit: "cover" },
-  contain: { objectFit: "contain" },
+const FIT_CLASSES: Record<PhotoFit, string | undefined> = {
+  cover: styles.cover,
+  contain: styles.contain,
 };
 
 type TrailPhotoImageProps = {
@@ -63,7 +63,7 @@ export const TrailPhotoImage = ({
           // What Next.js recommends for above-the-fold images, over `preload`.
           loading={isAboveTheFold ? "eager" : "lazy"}
           fetchPriority={isAboveTheFold ? "high" : "auto"}
-          style={FIT_STYLES[fit]}
+          className={FIT_CLASSES[fit]}
           // Object URLs point into this browser, so Next's optimizer can't fetch them.
           unoptimized={photo.kind === "uploaded"}
           // next/image also calls these for a photo that finished before

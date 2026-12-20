@@ -16,6 +16,7 @@ import { toaster } from "@/components/ui/Toaster";
 import { COPY } from "@/data/copy";
 import { hasErrors, type FieldErrors } from "@/lib/fieldErrors";
 import { isOwnerSignInConfigured } from "@/lib/ownerPassword";
+import { ROUTES } from "@/lib/routes";
 import { signInAsOwner, useSession } from "@/lib/session";
 import { TextField } from "./form/TextField";
 import { useFieldErrors } from "./form/useFieldErrors";
@@ -71,7 +72,7 @@ export const LogIn = () => {
 
   useEffect(() => {
     if (session) {
-      router.replace("/");
+      router.replace(ROUTES.home);
     }
   }, [session, router]);
 
@@ -121,10 +122,8 @@ export const LogIn = () => {
           <Stack gap="3">
             <Heading
               as="h1"
-              fontFamily="journal"
+              textStyle="journalTitle"
               fontSize={{ base: "4xl", md: "5xl" }}
-              fontWeight="medium"
-              lineHeight="1.05"
             >
               {COPY.login.title}
             </Heading>

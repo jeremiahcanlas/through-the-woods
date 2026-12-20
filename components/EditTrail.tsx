@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toaster } from "@/components/ui/Toaster";
 import { COPY } from "@/data/copy";
 import { describePlacement, findTrailPlacement } from "@/lib/mapbox";
+import { ROUTES } from "@/lib/routes";
 import { canEditTrail, useSession } from "@/lib/session";
 import type { TrailFormValues } from "@/lib/trailForm";
 import { deleteTrail, saveTrail, useTrail } from "@/lib/trailStore";
@@ -60,7 +61,7 @@ export const EditTrail = ({ id }: { id: string }) => {
     );
   }
 
-  const trailPath = `/trails/${trail.id}`;
+  const trailPath = ROUTES.trail(trail.id);
 
   const updateTrail = async (values: TrailFormValues) => {
     const isSamePlace =
@@ -100,7 +101,7 @@ export const EditTrail = ({ id }: { id: string }) => {
     }
 
     toaster.create({ type: "success", ...COPY.form.deleted });
-    router.push("/trails");
+    router.push(ROUTES.trails);
   };
 
   return (

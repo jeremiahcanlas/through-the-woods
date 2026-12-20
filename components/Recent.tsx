@@ -5,6 +5,7 @@ import NextLink from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 import { useTrails } from "@/lib/trailStore";
 import { RECENT_SECTION_ID } from "./recentSection";
 import { SweepButton } from "./SweepButton";
@@ -39,15 +40,14 @@ export const Recent = () => {
       >
         <Heading
           as="h2"
-          fontFamily="journal"
+          textStyle="journal"
           fontSize={{ base: "3xl", md: "4xl" }}
-          fontWeight="medium"
-          lineHeight="1.1"
+          lineHeight="heading"
         >
           {COPY.home.recentHeading}
         </Heading>
         <SweepButton asChild size="sm">
-          <NextLink href="/trails">
+          <NextLink href={ROUTES.trails}>
             {COPY.home.viewAll} <LuArrowRight />
           </NextLink>
         </SweepButton>

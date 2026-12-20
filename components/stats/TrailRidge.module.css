@@ -6,7 +6,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .ridge {
-    animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise 1.2s var(--chakra-easings-settle) both;
   }
 }
 
@@ -27,7 +27,7 @@
   /* The SVG stretches to fit its box (preserveAspectRatio="none"), which
      would stretch strokes too; this keeps them 1.5px. */
   vector-effect: non-scaling-stroke;
-  transition: fill 0.2s;
+  transition: fill var(--chakra-durations-moderate);
 }
 
 .peakLink[data-active] .peak {

@@ -8,6 +8,7 @@ import { HiOutlinePhotograph, HiX } from "react-icons/hi";
 import { COPY } from "@/data/copy";
 import { MAX_PHOTOS_PER_TRAIL } from "@/lib/trail";
 import { TrailPhotoImage } from "../photos/TrailPhotoImage";
+import styles from "./PhotoField.module.css";
 import { getDraftKey, type PhotoDraft } from "./usePhotoDrafts";
 
 const THUMBNAIL_SIZES = "120px";
@@ -19,7 +20,7 @@ const DraftImage = ({ draft, alt }: { draft: PhotoDraft; alt: string }) =>
       alt={alt}
       fill
       sizes={THUMBNAIL_SIZES}
-      style={{ objectFit: "cover" }}
+      className={styles.preview}
       // A local preview URL; there is nothing for Next's optimizer to fetch.
       unoptimized
     />

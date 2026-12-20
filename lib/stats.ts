@@ -105,18 +105,11 @@ export const getTrailStats = (trails: Trail[]) => {
     elevationM: sum(trails, (trail) => trail.elevationM),
     durationMinutes: sum(trails, (trail) => trail.durationMinutes),
   };
-  const averageOf = (total: number) =>
-    trailCount === 0 ? 0 : total / trailCount;
 
   return {
     trailCount,
     areaCount: new Set(trails.map((trail) => trail.city.trim())).size,
     totals,
-    averages: {
-      distanceKm: averageOf(totals.distanceKm),
-      elevationM: averageOf(totals.elevationM),
-      durationMinutes: averageOf(totals.durationMinutes),
-    },
     records: RECORD_IDS.map((id) => findRecord(trails, id)).filter(
       (record) => record !== undefined
     ),

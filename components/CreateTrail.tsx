@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toaster } from "@/components/ui/Toaster";
 import { COPY } from "@/data/copy";
 import { describePlacement, findTrailPlacement } from "@/lib/mapbox";
+import { ROUTES } from "@/lib/routes";
 import { useSession } from "@/lib/session";
 import type { TrailFormValues } from "@/lib/trailForm";
 import { saveTrail } from "@/lib/trailStore";
@@ -57,20 +58,20 @@ export const CreateTrail = () => {
       ...COPY.form.created,
       description: describePlacement(placement),
     });
-    router.push(`/trails/${trail.id}`);
+    router.push(ROUTES.trail(trail.id));
   };
 
   return (
     <TrailFormPage
       title={COPY.form.createTitle}
       intro={COPY.form.createIntro}
-      backHref="/trails"
+      backHref={ROUTES.trails}
       backLabel={COPY.trail.backToTrails}
     >
       <TrailForm
         submitLabel={COPY.form.create}
         submittingLabel={COPY.form.creating}
-        cancelHref="/trails"
+        cancelHref={ROUTES.trails}
         canClear
         onSubmit={createTrail}
       />
