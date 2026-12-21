@@ -3,6 +3,7 @@
 import { LuPlus } from "react-icons/lu";
 
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 import { DemoActionLink } from "../DemoActionLink";
 
 /**
@@ -10,7 +11,7 @@ import { DemoActionLink } from "../DemoActionLink";
  * main way into the guest demo (see DemoActionLink).
  */
 export const NewTrailButton = () => (
-  <DemoActionLink href="/trails/create">
+  <DemoActionLink href={ROUTES.createTrail}>
     <LuPlus /> {COPY.trails.newTrail}
   </DemoActionLink>
 );

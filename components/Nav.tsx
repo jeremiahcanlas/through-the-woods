@@ -11,6 +11,7 @@ import {
 
 import { toaster } from "@/components/ui/Toaster";
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 import { isGuest, signOut, useSession } from "@/lib/session";
 import { SweepButton } from "./SweepButton";
 
@@ -43,13 +44,13 @@ export const Nav = () => {
       gap="3"
     >
       <SweepButton asChild size="lg" width={NAV_BUTTON_WIDTH}>
-        <NextLink href="/trails">
+        <NextLink href={ROUTES.trails}>
           {COPY.nav.trails} <LuMountainSnow />
         </NextLink>
       </SweepButton>
 
       <SweepButton asChild size="lg" width={NAV_BUTTON_WIDTH}>
-        <NextLink href="/statistics">
+        <NextLink href={ROUTES.statistics}>
           {COPY.nav.stats} <LuChartNoAxesColumn />
         </NextLink>
       </SweepButton>
@@ -59,7 +60,7 @@ export const Nav = () => {
       {session && (
         <>
           <SweepButton asChild size="lg" width={NAV_BUTTON_WIDTH}>
-            <NextLink href="/trails/create">
+            <NextLink href={ROUTES.createTrail}>
               {COPY.nav.create} <LuSquarePen />
             </NextLink>
           </SweepButton>

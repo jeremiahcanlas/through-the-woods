@@ -6,10 +6,11 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { LuLayoutGrid, LuMap } from "react-icons/lu";
 
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 
 const TRAIL_VIEWS = [
-  { href: "/trails", label: COPY.trails.tilesView, Icon: LuLayoutGrid },
-  { href: "/trails/map", label: COPY.trails.mapView, Icon: LuMap },
+  { href: ROUTES.trails, label: COPY.trails.tilesView, Icon: LuLayoutGrid },
+  { href: ROUTES.trailMap, label: COPY.trails.mapView, Icon: LuMap },
 ];
 
 /**
@@ -43,12 +44,12 @@ export const TrailViewToggle = () => {
           borderRadius="full"
           fontSize="sm"
           fontWeight="medium"
-          letterSpacing="1px"
+          letterSpacing="label"
           color="fg.muted"
           textDecoration="none"
           colorPalette="forest"
           focusVisibleRing="outside"
-          transition="background-color 0.2s, color 0.2s"
+          transition="background-color {durations.moderate}, color {durations.moderate}"
           _hover={{ color: "fg", bg: "forest.subtle", textDecoration: "none" }}
           _currentPage={{
             color: "forest.contrast",

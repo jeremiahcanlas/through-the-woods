@@ -31,10 +31,8 @@ export const TrailFormPage = ({
       <Stack gap="3" marginTop="8" marginBottom="12">
         <Heading
           as="h1"
-          fontFamily="journal"
+          textStyle="journalTitle"
           fontSize={{ base: "4xl", md: "5xl" }}
-          fontWeight="medium"
-          lineHeight="1.05"
         >
           {title}
         </Heading>

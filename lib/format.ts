@@ -62,6 +62,13 @@ export const formatDate = (isoDate: string): string =>
 export const formatNumber = (value: number): string =>
   numberFormatter.format(value);
 
+/** "12 km", rounded to whole kilometres. */
+export const formatKilometres = (km: number): string => `${formatNumber(km)} km`;
+
+/** "850 m", rounded to whole metres. */
+export const formatMetres = (metres: number): string =>
+  `${formatNumber(metres)} m`;
+
 /** One decimal place, e.g. "1.7". */
 export const formatDecimal = (value: number): string =>
   decimalFormatter.format(value);

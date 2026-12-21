@@ -21,7 +21,7 @@ export const Footer = () => (
       <Text
         fontSize="sm"
         fontWeight="bold"
-        letterSpacing="0.1em"
+        letterSpacing="widest"
         color="forest.500"
       >
         {COPY.site.heading}
@@ -32,7 +32,7 @@ export const Footer = () => (
         direction={{ base: "column", sm: "row" }}
         fontSize="sm"
         color="fg.muted"
-        letterSpacing="1px"
+        letterSpacing="label"
       >
         <FooterLink href={COPY.footer.issuesUrl}>
           {COPY.footer.reportIssue}

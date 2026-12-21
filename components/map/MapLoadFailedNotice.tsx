@@ -5,9 +5,8 @@ import NextLink from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 import { MapNotice } from "./MapNotice";
-
-const TILES_VIEW_HREF = "/trails";
 
 /**
  * Shown in the map's place when Mapbox refuses the token, so visitors get a
@@ -25,7 +24,7 @@ export const MapLoadFailedNotice = () => {
           {/* Replace, as the view toggle does, so the back button skips the
               broken map. */}
           <NextLink
-            href={search ? `${TILES_VIEW_HREF}?${search}` : TILES_VIEW_HREF}
+            href={search ? `${ROUTES.trails}?${search}` : ROUTES.trails}
             replace
           >
             {COPY.map.toTiles}

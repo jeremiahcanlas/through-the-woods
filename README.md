@@ -21,7 +21,7 @@ Anyone can try creating, editing and deleting trails (photos included) by select
 
 ## Built with
 
-Next.js 16 (App Router), React 19, TypeScript (strict), Chakra UI v3, Mapbox GL JS v3 via react-map-gl v8, ESLint 9. There's no backend and no form, state or date library.
+Next.js 16 (App Router), React 19, TypeScript (strict), Chakra UI v3, Mapbox GL JS v3 via react-map-gl v8, ESLint 10. There's no backend and no form, state or date library.
 
 The site was rebuilt in 2026 from a 2021 Next.js 12 app that used Strapi, NextAuth, Redux and Formik.
 
@@ -106,17 +106,21 @@ docs/         README screenshots
 lib/          Types, stores, formatting and helpers
 public/       Home cover (cover.jpg, encoded copies in cover/) and trail photos (trails/<id>/)
 scripts/      hash-owner-password.mjs, generate-cover.mjs
-theme.ts      Chakra system: colors (`forest`, `night`), fonts (`brand`, `journal`), recipe overrides
+theme.ts      Chakra system: colors, fonts, type and motion tokens, text styles, recipe overrides
+types/        css.d.ts: lets `style` set CSS custom properties
 ```
 
 ## Conventions
 
 - **Copy** lives in `data/copy.ts`. **Colors and fonts** come from theme tokens in `theme.ts`. Mapbox paint can't read CSS variables, so it uses `themeColor()`.
-- **Dates and numbers** are formatted through `lib/format.ts`, which pins the locale and time zone so server and client render the same text.
+- **Theme tokens** in `theme.ts` cover more than color: `letterSpacings.label`, `lineHeights.heading` and `.prose`, `sizes.reading` (65ch), `easings.settle`, and the `journal` and `journalTitle` text styles for the serif headings. Chakra props take them by name (`lineHeight="prose"`), inside longer values as `{durations.moderate}`, and CSS modules as `var(--chakra-easings-settle)`. Use one before writing a raw value, and add one when a second component needs the same value.
+- **No inline styles.** Styles go in Chakra props or a component's CSS module; state switches a class or data attribute. The one exception is a CSS custom property for a value only known at build or run time (`style={{ "--cover-placeholder": … }}`), which `types/css.d.ts` makes type-check.
+- **Links and redirects** use `ROUTES` (`lib/routes.ts`), never a typed-out path. Links that open another site in a new tab spread `NEW_TAB_LINK_PROPS` (`components/newTabLink.ts`).
+- **Dates and numbers** are formatted through `lib/format.ts`, which pins the locale and time zone so server and client render the same text. Distances and heights go through `formatKilometres` and `formatMetres`, so the units read the same everywhere.
 - **Forms** are uncontrolled and read with `FormData`. `validateTrailForm` (`lib/trailForm.ts`) checks them, using the limits in `TRAIL_FIELD_LIMITS`. `useFieldErrors` decides when messages show.
 - **Trails search and view** live in the URL (`?q=`, `/trails` vs `/trails/map`). The `(browse)` layout calls `connection()` so the server can read the query.
 - **Dependencies**: on Mondays Dependabot (`.github/dependabot.yml`) opens one PR with the minor and patch updates and a separate PR for each major. To skip a major, comment `@dependabot ignore this major version` on its PR. `@types/node` majors are skipped on purpose: bump them by hand when `.nvmrc` moves to a new Node. Vulnerabilities show up as Dependabot alerts in the Security tab, with their own fix PRs.
-- **Pull requests**, Dependabot's included, run lint, type check and build through the shared PR checks workflow (`.github/workflows/pr-checks.yml`, also from dependency-watch). The same workflow fails a PR that adds a package with a known high or critical vulnerability, and `main` only accepts a merge once both checks pass. Copilot's reviews follow `.github/copilot-instructions.md`; keep it in step with these conventions.
+- **Pull requests**, Dependabot's included, run lint, type check and build through the shared PR checks workflow (`.github/workflows/pr-checks.yml`, also from dependency-watch). The same workflow fails a PR that adds a package with a known high or critical vulnerability, and `main` only accepts a merge once both checks pass.
 - **Lint and types**: `any` is a lint error. `noUnusedLocals` is off because Next's generated files trip it; ESLint's `no-unused-vars` covers it instead.
 
 ## Gotchas

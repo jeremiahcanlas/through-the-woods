@@ -4,6 +4,7 @@ import { Button, HStack } from "@chakra-ui/react";
 import NextLink from "next/link";
 
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 import { CenteredMessage } from "./CenteredMessage";
 
 /** What an error boundary shows when a page throws while rendering. */
@@ -17,7 +18,7 @@ export const PageError = ({ onRetry }: { onRetry: () => void }) => (
           {COPY.pageError.retry}
         </Button>
         <Button asChild variant="ghost">
-          <NextLink href="/trails">{COPY.pageError.toTrails}</NextLink>
+          <NextLink href={ROUTES.trails}>{COPY.pageError.toTrails}</NextLink>
         </Button>
       </HStack>
     }

@@ -1,6 +1,10 @@
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 import { numberInputAnatomy, toastAnatomy } from "@chakra-ui/react/anatomy";
 
+// The dark panel every toast shares. The default recipe colors each type
+// with more specific selectors, so each type has to set it again.
+const TOAST_PANEL = { bg: "gray.900", color: "fg" };
+
 const config = defineConfig({
   theme: {
     tokens: {
@@ -26,6 +30,33 @@ const config = defineConfig({
         // A book serif for trail titles and the statistics page's figures
         // and headings (--font-newsreader is set in app/layout.tsx).
         journal: { value: "var(--font-newsreader), Georgia, serif" },
+      },
+      letterSpacings: {
+        // The small spaced-out text of buttons, toggles and status lines.
+        label: { value: "1px" },
+      },
+      lineHeights: {
+        // Large headings set close: the home hero and section headings.
+        heading: { value: "1.1" },
+        // A trail's write-up, on its page and in the form.
+        prose: { value: "1.7" },
+      },
+      sizes: {
+        // About 65 characters a line, a comfortable reading length.
+        reading: { value: "65ch" },
+      },
+      easings: {
+        // Starts fast and settles gently: hover fills, the card photo zoom
+        // and the statistics ridge rising.
+        settle: { value: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      },
+    },
+    textStyles: {
+      // The book serif for titles and figures (see fonts.journal).
+      journal: { value: { fontFamily: "journal", fontWeight: "medium" } },
+      // A page's h1 in the serif: the trail page and the forms.
+      journalTitle: {
+        value: { fontFamily: "journal", fontWeight: "medium", lineHeight: "1.05" },
       },
     },
     semanticTokens: {
@@ -76,8 +107,7 @@ const config = defineConfig({
             paddingY: "3.5",
             paddingStart: "5",
             paddingEnd: "10",
-            bg: "gray.900",
-            color: "fg",
+            ...TOAST_PANEL,
             borderWidth: "1px",
             borderColor: "gray.800",
             borderInlineStartWidth: "3px",
@@ -88,33 +118,29 @@ const config = defineConfig({
             // The default recipe fills these with bright green, red and
             // orange; the panel stays dark and only the rule changes.
             "&[data-type=success]": {
-              bg: "gray.900",
-              color: "fg",
+              ...TOAST_PANEL,
               "--toast-accent": "colors.forest.400",
             },
             "&[data-type=error]": {
-              bg: "gray.900",
-              color: "fg",
+              ...TOAST_PANEL,
               "--toast-accent": "colors.red.400",
             },
             "&[data-type=warning]": {
-              bg: "gray.900",
-              color: "fg",
+              ...TOAST_PANEL,
               "--toast-accent": "colors.orange.300",
             },
           },
           title: {
-            fontFamily: "journal",
+            textStyle: "journal",
             fontSize: "lg",
-            fontWeight: "medium",
-            lineHeight: "1.25",
+            lineHeight: "shorter",
           },
           description: {
             display: "block",
             marginTop: "1",
             color: "fg.muted",
             opacity: "1",
-            lineHeight: "1.5",
+            lineHeight: "moderate",
           },
           closeTrigger: {
             top: "2",

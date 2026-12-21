@@ -11,7 +11,8 @@ import {
 import NextLink from "next/link";
 
 import { COPY } from "@/data/copy";
-import { formatNumber } from "@/lib/format";
+import { formatKilometres, formatMetres } from "@/lib/format";
+import { ROUTES } from "@/lib/routes";
 import { getPhotoAlt, type Trail } from "@/lib/trail";
 import { TrailPhotoImage } from "./photos/TrailPhotoImage";
 
@@ -113,7 +114,7 @@ export const TrailCard = ({
           position="absolute"
           inset="0"
           zIndex="-1"
-          transition="transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)"
+          transition="transform {durations.slower} {easings.settle}"
           _groupHover={{ transform: HOVER_ZOOM }}
           _motionReduce={{ transition: "none" }}
         >
@@ -141,9 +142,8 @@ export const TrailCard = ({
         </Text>
         <Heading
           as={headingLevel}
-          fontFamily="journal"
+          textStyle="journal"
           fontSize={sizeStyles.titleSize}
-          fontWeight="medium"
           lineHeight="1.2"
           color="white"
         >
@@ -152,7 +152,7 @@ export const TrailCard = ({
             textUnderlineOffset="4px"
             _groupHover={{ textDecoration: "underline" }}
           >
-            <NextLink href={`/trails/${trail.id}`}>{trail.title}</NextLink>
+            <NextLink href={ROUTES.trail(trail.id)}>{trail.title}</NextLink>
           </LinkOverlay>
         </Heading>
         <Text
@@ -162,8 +162,8 @@ export const TrailCard = ({
           fontVariantNumeric="tabular-nums"
         >
           {COPY.trail.cardFigures(
-            `${formatNumber(trail.distanceKm)} km`,
-            `${formatNumber(trail.elevationM)} m`,
+            formatKilometres(trail.distanceKm),
+            formatMetres(trail.elevationM),
             trail.difficulty
           )}
         </Text>

@@ -2,12 +2,18 @@ import { Box, Flex, Link, List, Text } from "@chakra-ui/react";
 import NextLink from "next/link";
 
 import { COPY } from "@/data/copy";
-import { formatNumber, formatShortDuration } from "@/lib/format";
+import {
+  formatKilometres,
+  formatMetres,
+  formatNumber,
+  formatShortDuration,
+} from "@/lib/format";
+import { ROUTES } from "@/lib/routes";
 import type { RecordId, TrailRecord } from "@/lib/stats";
 
 const RECORD_FORMATS: Record<RecordId, (value: number) => string> = {
-  longest: (km) => `${formatNumber(km)} km`,
-  biggestClimb: (m) => `${formatNumber(m)} m`,
+  longest: formatKilometres,
+  biggestClimb: formatMetres,
   longestDay: formatShortDuration,
   steepest: (metresPerKm) => `${formatNumber(metresPerKm)} m/km`,
 };
@@ -29,10 +35,10 @@ export const TrailRecords = ({ records }: TrailRecordsProps) => (
             asChild
             fontSize="lg"
             fontWeight="medium"
-            transition="color 0.2s"
+            transition="color {durations.moderate}"
             _hover={{ color: "forest.300" }}
           >
-            <NextLink href={`/trails/${trail.id}`}>{trail.title}</NextLink>
+            <NextLink href={ROUTES.trail(trail.id)}>{trail.title}</NextLink>
           </Link>
           {/* A dotted leader joining the trail to its figure. */}
           <Box

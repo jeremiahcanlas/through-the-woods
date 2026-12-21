@@ -39,7 +39,7 @@ export const DeleteTrailButton = ({
         <Dialog.Positioner padding="4">
           <Dialog.Content>
             <Dialog.Header>
-              <Dialog.Title fontFamily="journal" fontSize="2xl" fontWeight="medium">
+              <Dialog.Title textStyle="journal" fontSize="2xl">
                 {COPY.form.deleteConfirm.title(trailTitle)}
               </Dialog.Title>
             </Dialog.Header>

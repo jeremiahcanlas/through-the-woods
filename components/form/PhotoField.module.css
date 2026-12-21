@@ -1,0 +1,4 @@
+/* A picked photo's preview, cropped to the square thumbnail. */
+.preview {
+  object-fit: cover;
+}

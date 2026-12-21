@@ -6,6 +6,11 @@
   view-timeline: --home-header block;
 }
 
+/* The trees above the title, centered (images are blocks in Chakra's reset). */
+.trees {
+  margin: 0 auto;
+}
+
 /* The cover photo behind the hero, dimmed further by the scrim above it. */
 .cover {
   position: absolute;

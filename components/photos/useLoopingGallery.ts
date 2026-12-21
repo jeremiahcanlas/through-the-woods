@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 
+import { prefersReducedMotion } from "@/lib/motion";
 import { useHasHydrated } from "@/lib/useHasHydrated";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 // Safari before 26.2 has no scrollend event. There, a pause this long in
 // scroll events stands in for it.
 const SCROLL_SETTLE_MS = 150;
@@ -14,7 +14,7 @@ const SNAP_TOLERANCE_PX = 1;
 const supportsScrollEnd = (): boolean => "onscrollend" in window;
 
 const getScrollBehavior = (): ScrollBehavior =>
-  window.matchMedia(REDUCED_MOTION_QUERY).matches ? "instant" : "smooth";
+  prefersReducedMotion() ? "instant" : "smooth";
 
 /**
  * Makes a scroll-snap gallery of full-width slides loop endlessly, in both

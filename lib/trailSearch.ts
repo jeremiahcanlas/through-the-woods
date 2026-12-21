@@ -7,11 +7,12 @@ import { useTrails } from "./trailStore";
 /** The URL search parameter holding the trails page's search: /trails?q=lake */
 export const SEARCH_PARAM = "q";
 
-// Lowercase without accents, so "quebec" finds "Québec".
+// Lowercase without accents, so "quebec" finds "Québec": NFD splits "é" into
+// "e" plus a combining accent (U+0300 to U+036F), which is then dropped.
 const normalize = (text: string): string =>
   text
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
 /** The query's words, normalized; split once per search, not per trail. */

@@ -8,9 +8,8 @@ import type { ReactNode } from "react";
 export const SectionHeading = ({ children }: { children: ReactNode }) => (
   <Heading
     as="h2"
-    fontFamily="journal"
+    textStyle="journal"
     fontSize="2xl"
-    fontWeight="medium"
     paddingBottom="3"
     marginBottom="5"
     borderBottomWidth="1px"

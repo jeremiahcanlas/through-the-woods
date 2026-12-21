@@ -3,6 +3,7 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 
 import { COPY } from "@/data/copy";
+import { ROUTES } from "@/lib/routes";
 
 // The fade under the sticky header, also used as the gap above the page's
 // content. At the top of the page the fade then only covers empty space, and
@@ -46,11 +47,11 @@ export const PageContainer = ({ children, title }: PageContainerProps) => (
         paddingX="6"
         fontSize={{ base: "md", sm: "2xl" }}
         fontWeight="bold"
-        letterSpacing="0.1em"
+        letterSpacing="widest"
         color="forest.500"
         textDecoration="none"
       >
-        <NextLink href="/" aria-label={COPY.site.homeLinkLabel}>
+        <NextLink href={ROUTES.home} aria-label={COPY.site.homeLinkLabel}>
           {COPY.site.heading}
         </NextLink>
       </Link>

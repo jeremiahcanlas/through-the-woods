@@ -2,8 +2,9 @@ import { Box, Flex, Link } from "@chakra-ui/react";
 import { LuArrowUpRight } from "react-icons/lu";
 
 import { COPY } from "@/data/copy";
-import { formatDuration, formatNumber } from "@/lib/format";
+import { formatDuration, formatKilometres, formatMetres } from "@/lib/format";
 import { MAX_RATING, type Trail } from "@/lib/trail";
+import { NEW_TAB_LINK_PROPS } from "./newTabLink";
 
 type TrailFactsProps = {
   trail: Trail;
@@ -17,11 +18,11 @@ export const TrailFacts = ({ trail }: TrailFactsProps) => {
   const facts = [
     {
       label: COPY.trail.facts.distance,
-      value: `${formatNumber(trail.distanceKm)} km`,
+      value: formatKilometres(trail.distanceKm),
     },
     {
       label: COPY.trail.facts.elevationGain,
-      value: `${formatNumber(trail.elevationM)} m`,
+      value: formatMetres(trail.elevationM),
     },
     {
       label: COPY.trail.facts.duration,
@@ -63,8 +64,7 @@ export const TrailFacts = ({ trail }: TrailFactsProps) => {
           <Box as="dd">
             <Link
               href={trail.allTrailsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...NEW_TAB_LINK_PROPS}
               color="forest.300"
               gap="0.5"
               textUnderlineOffset="3px"

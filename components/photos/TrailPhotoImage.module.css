@@ -1,0 +1,8 @@
+/* How the photo fills the box next/image's `fill` stretches it over. */
+.cover {
+  object-fit: cover;
+}
+
+.contain {
+  object-fit: contain;
+}
