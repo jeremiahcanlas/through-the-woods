@@ -1,0 +1,30 @@
+/* Absolute, so the inline <picture> around it doesn't affect its size.
+   Transparent until CoverPhoto marks it loaded, then it fades in over the
+   blurred placeholder behind it (in Header.module.css). */
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+
+.photo[data-loaded] {
+  opacity: 1;
+}
+
+/* Without JavaScript nothing would mark it loaded, so it shows as soon as it
+   paints, as before. */
+@media (scripting: none) {
+  .photo {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}
